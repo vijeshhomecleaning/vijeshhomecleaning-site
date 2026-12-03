@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
             formMsg.innerText = "Appointment request sent successfully!";
             formMsg.classList.add("success");
             form.reset();
+            if (window.HyzenClean) window.HyzenClean.goToThankYou();
             return;
         }
 
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 formMsg.innerText = "Appointment request sent successfully!";
                 formMsg.classList.add("success");
                 form.reset();
-                if (window.HyzenClean) window.HyzenClean.trackLead(service);
+                if (window.HyzenClean) window.HyzenClean.goToThankYou(name, service);
             })
             .catch(function () {
                 formMsg.innerText = "Failed to send request. Please try again.";

@@ -16,6 +16,14 @@
             send("generate_lead", { service: service || "" });
             if (LEAD_CONVERSION_LABEL) send("conversion", { send_to: ADS_ID + "/" + LEAD_CONVERSION_LABEL });
         },
+        // After a booking form is sent: remember who booked, then show thank-you.html.
+        // Called with no arguments for spam, so no lead is recorded.
+        goToThankYou: function (name, service) {
+            try {
+                if (name) sessionStorage.setItem("hyzenLead", JSON.stringify({ name: name, service: service || "" }));
+            } catch (e) { /* storage blocked: the page still shows a generic thank-you */ }
+            window.location.href = "thank-you.html";
+        },
         // True when the hidden honeypot field was filled in, i.e. a bot sent the form.
         isSpam: function (form) {
             var trap = form && form.querySelector(".js-hp");
@@ -39,6 +47,24 @@
             if (href.indexOf("tel:") === 0) send("contact", { method: "phone" });
             else if (href.indexOf("wa.me/") !== -1) send("contact", { method: "whatsapp" });
         });
+
+        // Thank-you page: personalise it and count the booking as a conversion once.
+        var thanks = document.getElementById("thankYou");
+        if (thanks) {
+            var lead = null;
+            try {
+                lead = JSON.parse(sessionStorage.getItem("hyzenLead") || "null");
+                sessionStorage.removeItem("hyzenLead");
+            } catch (e) { lead = null; }
+            if (lead) {
+                var first = String(lead.name).split(" ")[0];
+                if (first) document.getElementById("thankName").textContent = ", " + first;
+                if (lead.service) {
+                    document.getElementById("thankService").textContent = " for " + lead.service.toLowerCase();
+                }
+                window.HyzenClean.trackLead(lead.service);
+            }
+        }
 
         // Preselect the service when arriving from a "Book This Service" link (?service=...).
         var wanted = new URLSearchParams(window.location.search).get("service");
