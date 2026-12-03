@@ -22,10 +22,14 @@ Static marketing site for **Hyzen Clean** (renamed from "Vijesh Home Cleaning" o
 - Leftover template e-commerce pages still linked from the nav "Pages > Shop" menu: `shop`, `shop-details`, `cart`, `checkout`, `wishlist` (not relevant to the business). Blog content is template placeholder text.
 - Header/nav/footer markup is **copy-pasted in every HTML file** — a nav/footer/contact change must be made across all ~22 pages.
 - `sitemap.xml`, `robots.txt` (explicitly allows AI crawlers), `llms.txt` (LLM-facing business summary) — SEO/GEO files, keep in sync with business facts.
-- `mail.php` — template PHP mailer, recipient still `yourmail@gmail.com` placeholder. **GitHub Pages can't run PHP**, so forms posting to `mail.php` (appointment.html, faq.html, team-details.html) don't work.
+- No server-side code: the template's `mail.php` was removed (2026-12-03) because GitHub Pages can't run PHP. Never add forms that POST to a server script.
 
 ## Forms
-- Working lead form: `#appointmentForm` on `index.html`, `home-house-cleaner.html`, `contact.html`. Inline script validates (name, Indian mobile `^[6-9][0-9]{9}$`, service, location) then `fetch` POSTs JSON `{name, phone, service, location}` to a **Make.com webhook** `https://hook.eu1.make.com/nnn2opwv8k44vs7fbkr4683xulli6rpw`. Changing the webhook means editing all three files.
+- All lead/booking forms are `#appointmentForm` and `fetch` POST JSON to a **Make.com webhook** `https://hook.eu1.make.com/nnn2opwv8k44vs7fbkr4683xulli6rpw`. They validate name, Indian mobile `^[6-9][0-9]{9}$`, service and location. There's no date/time field; the team calls customers back to schedule.
+  - `appointment.html`, `faq.html` and `team-details.html` use the shared `assets/js/appointment-form.js` (sends `{name, phone, service, location}`; field ids `name`, `phone`, `subject`, `location`, `formMessages`).
+  - `index.html` and `home-house-cleaner.html` have inline copies of the same logic.
+  - `contact.html` has its own inline variant (field ids `number`/`service`, optional `message`, sends `message` too, uses `alert()`). (Fixed 2026-12-03: an empty message used to throw on a missing `#error-message` element and silently block the submit.)
+  - Changing the webhook URL means editing `appointment-form.js` plus the three inline scripts.
 - Newsletter/search forms are `action="#"` stubs. The template's AJAX contact handler in `main.js` (section 08) is commented out.
 
 ## CSS / JS
