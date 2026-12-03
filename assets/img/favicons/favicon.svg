@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Hyzen Clean">
+  <defs><linearGradient id="hc-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2AA6FF"/><stop offset="1" stop-color="#0569D0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#hc-g)"/>
+  <path d="M11 32L32 13.5L53 32M19.5 27V51M44.5 27V51M19.5 39.5H44.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 3.5C51.33 11.67 51.33 11.67 59.5 13C51.33 14.33 51.33 14.33 50 22.5C48.67 14.33 48.67 14.33 40.5 13C48.67 11.67 48.67 11.67 50 3.5Z" fill="#54B435"/>
+  <path d="M50 8.8C50.588 12.411999999999999 50.588 12.411999999999999 54.2 13C50.588 13.588000000000001 50.588 13.588000000000001 50 17.2C49.412 13.588000000000001 49.412 13.588000000000001 45.8 13C49.412 12.411999999999999 49.412 12.411999999999999 50 8.8Z" fill="#fff"/>
+</svg>

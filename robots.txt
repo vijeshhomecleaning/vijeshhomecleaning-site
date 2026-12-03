@@ -16,4 +16,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://vijeshhomecleaning.com/sitemap.xml
+Sitemap: https://hyzenclean.in/sitemap.xml
