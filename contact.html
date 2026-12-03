@@ -705,11 +705,7 @@ Map Area
                 hasError = true;
             }
 
-            if (!message) {
-                document.getElementById("error-message").innerText = "Message is required";
-                hasError = true;
-            }
-
+            // Message is optional, so it is not validated.
             if (hasError) return;
 
             const payload = {
@@ -727,7 +723,8 @@ Map Area
                 },
                 body: JSON.stringify(payload)
             })
-                .then(() => {
+                .then((response) => {
+                    if (!response.ok) throw new Error("Request failed");
                     alert("✅ Appointment request sent!");
                     document.getElementById("appointmentForm").reset();
                 })

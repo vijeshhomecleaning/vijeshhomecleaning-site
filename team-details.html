@@ -420,34 +420,43 @@ Team Area
                     </div>
                 </div>
             </div>
-            <form action="mail.php" method="POST" class="team-contact-form input-white mt-5">
+            <form id="appointmentForm" action="javascript:void(0);" class="team-contact-form input-white mt-5">
                 <h4 class="form-title">Book An Appointment</h4>
                 <div class="row">
                     <div class="form-group col-sm-6">
-                        <input type="text" class="form-control" name="name" id="name" placeholder="Your Name">
+                        <input type="text" class="form-control" id="name" placeholder="Your Name" required>
                         <i class="far fa-user"></i>
+                        <small class="text-danger" id="error-name"></small>
                     </div>
                     <div class="form-group col-sm-6">
-                        <input type="email" class="form-control" name="email" id="email" placeholder="Email Address">
-                        <i class="far fa-envelope"></i>
-                    </div>
-                    <div class="form-group col-sm-6">
-                        <input type="tel" class="form-control" name="number" id="number" placeholder="Phone Number">
+                        <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required pattern="^[6-9][0-9]{9}$">
                         <i class="far fa-phone"></i>
+                        <small class="text-danger" id="error-phone"></small>
                     </div>
                     <div class="form-group col-sm-6">
-                        <input type="text" class="date-pick form-control" name="date" id="date-pick" placeholder="Date">
-                        <i class="far fa-calendar"></i>
+                        <select id="subject" class="form-select" required>
+                            <option value="" disabled selected hidden>Choose Service</option>
+                            <option value="Full House Cleaning">Full House Cleaning</option>
+                            <option value="Kitchen Cleaning">Kitchen Cleaning</option>
+                            <option value="Bedroom Cleaning">Bedroom Cleaning</option>
+                            <option value="Bathroom Cleaning">Bathroom Cleaning</option>
+                            <option value="Office Cleaning">Office Cleaning</option>
+                            <option value="Sofa Cleaning">Sofa Cleaning</option>
+                            <option value="Carpet Cleaning">Carpet Cleaning</option>
+                        </select>
+                        <i class="far fa-chevron-down"></i>
+                        <small class="text-danger" id="error-subject"></small>
                     </div>
-                    <div class="form-group col-12">
-                        <textarea name="message" id="message" cols="30" rows="3" class="form-control" placeholder="Your Message"></textarea>
-                        <i class="far fa-message"></i>
+                    <div class="form-group col-sm-6">
+                        <input type="text" class="form-control" id="location" placeholder="Location (eg. Tambaram, Chennai)" required>
+                        <i class="far fa-location-dot"></i>
+                        <small class="text-danger" id="error-location"></small>
                     </div>
                     <div class="form-btn col-12 text-center">
-                        <button class="th-btn">BOOK APPOINTMENT</button>
+                        <button type="submit" class="th-btn">BOOK APPOINTMENT</button>
                     </div>
                 </div>
-                <p class="form-messages mb-0 mt-3"></p>
+                <p class="form-messages mb-0 mt-3" id="formMessages" aria-live="polite"></p>
             </form>
         </div>
     </section>
@@ -612,6 +621,8 @@ Team Area
 
     <!-- Main Js File -->
     <script src="assets/js/main.js"></script>
+    <!-- Appointment form (Make.com webhook) -->
+    <script src="assets/js/appointment-form.js"></script>
 </body>
 
 </html>
