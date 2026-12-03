@@ -15627,3 +15627,78 @@ span.select2-selection.select2-selection--single:focus {
     width: 42px;
     height: 42px;
 }
+
+/* ==========================================================
+   Mobile layout fixes (2026-12-03)
+   ========================================================== */
+
+/* Service cards: let the text area fill the card instead of overflowing it,
+   and line the "Book" buttons up along the bottom of each row. */
+.service-card .box-content {
+    height: auto;
+    flex: 1 1 auto;
+}
+.service-card .box-content > .th-btn {
+    margin-top: auto;
+    align-self: center;
+}
+
+@media (max-width: 991px) {
+    /* The phone/email/hours bar has nothing visible below lg; drop the empty strip. */
+    .th-header .header-top {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Call / WhatsApp become a full-width bar pinned to the bottom of the screen,
+       so they no longer cover headings, text and form fields. */
+    .floating-pill-wrapper {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        background: #ffffff;
+        box-shadow: 0 -4px 16px rgba(0, 21, 36, 0.12);
+    }
+    .floating-pill-wrapper .pill-btn {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 11px 10px;
+        font-size: 15px;
+        border-radius: 10px;
+        box-shadow: none;
+        min-height: 46px;
+    }
+    .floating-pill-wrapper .phone-pill {
+        background: var(--theme-color);
+        border-color: var(--theme-color);
+        color: #ffffff;
+    }
+    .floating-pill-wrapper .phone-pill span {
+        color: #ffffff;
+    }
+    .floating-pill-wrapper .whatsapp-pill {
+        background: #25D366;
+        border-color: #25D366;
+        color: #ffffff;
+    }
+    .floating-pill-wrapper .whatsapp-pill span {
+        color: #ffffff;
+    }
+    /* Keep the end of the page (footer copyright) visible above the bar. */
+    body {
+        padding-bottom: calc(66px + env(safe-area-inset-bottom));
+    }
+    /* Decorative spinning circle on the About images pokes past the screen edge. */
+    .img-box1 .box-shape {
+        display: none;
+    }
+    /* Lift the scroll-to-top button above the bar. */
+    .scroll-top {
+        right: 15px;
+        bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+}
