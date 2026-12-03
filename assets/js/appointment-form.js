@@ -34,6 +34,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!location) fail("error-location", "Location is required");
         if (hasError) return;
 
+        // Bots fill the hidden honeypot field: pretend it worked but send nothing.
+        if (window.HyzenClean && window.HyzenClean.isSpam(form)) {
+            formMsg.innerText = "Appointment request sent successfully!";
+            formMsg.classList.add("success");
+            form.reset();
+            return;
+        }
+
         fetch(WEBHOOK_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -44,6 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 formMsg.innerText = "Appointment request sent successfully!";
                 formMsg.classList.add("success");
                 form.reset();
+                if (window.HyzenClean) window.HyzenClean.trackLead(service);
             })
             .catch(function () {
                 formMsg.innerText = "Failed to send request. Please try again.";

@@ -15702,3 +15702,43 @@ span.select2-selection.select2-selection--single:focus {
         bottom: calc(80px + env(safe-area-inset-bottom));
     }
 }
+
+/* Form spam guard: honeypot field hidden from people, visible to bots (2026-12-03) */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Service detail pages: sidebar quote box + WhatsApp button (2026-12-03) */
+.widget_categories a.active {
+  background-color: var(--theme-color);
+  color: var(--white-color);
+}
+.service-cta p {
+  margin-bottom: 15px;
+}
+.service-cta .service-cta-hours {
+  font-weight: 500;
+  color: var(--title-color);
+}
+.th-btn.style-wa {
+  background-color: #25D366;
+}
+.th-btn.style-wa:before,
+.th-btn.style-wa:after {
+  background-color: var(--title-color);
+}
+.page-content .checklist li.text-danger,
+.page-content .checklist li.text-danger i {
+  color: #dc3545;
+}
+.privacy-content ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+.privacy-content li {
+  margin-bottom: 6px;
+}

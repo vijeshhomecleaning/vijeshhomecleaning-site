@@ -24,6 +24,15 @@
 
 - Home: https://hyzenclean.in/
 - Services: https://hyzenclean.in/service.html
+  - Full House Cleaning: https://hyzenclean.in/full-house-cleaning.html
+  - Kitchen Cleaning: https://hyzenclean.in/kitchen-cleaning.html
+  - Bathroom Cleaning: https://hyzenclean.in/bathroom-cleaning.html
+  - Bedroom Cleaning: https://hyzenclean.in/bedroom-cleaning.html
+  - Sofa Cleaning: https://hyzenclean.in/sofa-cleaning.html
+  - Carpet Cleaning: https://hyzenclean.in/carpet-cleaning.html
+  - Mattress Cleaning: https://hyzenclean.in/mattress-cleaning.html
+  - Office Cleaning: https://hyzenclean.in/office-cleaning.html
 - FAQ: https://hyzenclean.in/faq.html
 - Book an Appointment: https://hyzenclean.in/appointment.html
 - Contact: https://hyzenclean.in/contact.html
+- Privacy Policy: https://hyzenclean.in/privacy.html
