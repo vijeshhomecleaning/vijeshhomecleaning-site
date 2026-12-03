@@ -1,12 +1,12 @@
 # Hyzen Clean — website
 
-Static marketing site for **Hyzen Clean** (renamed from "Vijesh Home Cleaning" on 2026-12-03), a residential/office cleaning business in Saligramam, Chennai (India). Plain HTML + CSS + jQuery, no build system, no package.json. Built on a purchased cleaning-services HTML template (classes prefixed `th-`), then customised. Hosted on **GitHub Pages** (repo `vijeshhomecleaning/vijeshhomecleaning-site`, branch `main`, deploys on push).
+Static marketing site for **Hyzen Clean** (renamed from "Vijesh Home Cleaning" on 2026-12-03), a residential/office cleaning business in Thoraipakkam, Chennai (India). Plain HTML + CSS + jQuery, no build system, no package.json. Built on a purchased cleaning-services HTML template (classes prefixed `th-`), then customised. Hosted on **GitHub Pages** (repo `vijeshhomecleaning/vijeshhomecleaning-site`, branch `main`, deploys on push).
 
 ## Business facts (keep consistent everywhere)
 - Phone / WhatsApp: `+918838650663` (`tel:+918838650663`, `https://wa.me/918838650663`)
 - Email: `hyzenclean@gmail.com` (changed from `info@hyzenclean.in` on 2026-12-03) — rendered via JS from `data-user="hyzenclean" data-domain="gmail.com"` on `.js-email-link` (anti-scrape); don't hardcode in new markup. Also appears written out in index.html JSON-LD, llms.txt and contact.html's contact card.
-- Address: 22/52, Vijayaragapuram, 4th st, Saligramam, Chennai-600093, Tamil Nadu
-- Hours: Mon–Fri 09:00–17:00, Sunday closed
+- Address: Sri Hari Apartment, A5, Vinayaga Nagar, Anand Nagar Main Road, MCN Nagar Extension, Thoraipakkam, Chennai-600097, Tamil Nadu (moved from Saligramam 2026-12-03). Service areas in the FAQ (Ambattur, Ramapuram, Greater Chennai) were confirmed by the owner after the move; keep them
+- Hours: Mon–Sun 10:00–20:00, open all 7 days (changed from Mon–Fri 09:00–17:00 on 2026-12-03)
 - Rating used in schema/llms.txt: 4.9 from 28 Google reviews
 - Services: Full House (empty / occupied), Kitchen (incl. modular), Bathroom, Bedroom, Sofa, Carpet, Mattress, Office cleaning
 - Prices were deliberately removed from the site (commit "Removed price tag"; template pricing page/sections deleted 2026-12-03). Don't re-add prices unless asked — the FAQ says quotes are given on call-back.
@@ -50,7 +50,7 @@ Static marketing site for **Hyzen Clean** (renamed from "Vijesh Home Cleaning" o
 
 ## Rebrand status (Vijesh Home Cleaning → Hyzen Clean)
 - Done: all visible/SEO text (titles, meta, OG, JSON-LD, alt text, llms.txt, CSS header comment) says "Hyzen Clean". Page titles follow `Hyzen Clean - Home Cleaning Services - <Page>`. All URLs and the email moved to `hyzenclean.in`.
-- New logo (2026-12-03): blue rounded-square mark with a white house whose walls + crossbar form an "H", plus a green sparkle; stacked wordmark "HYZEN" (navy `#001524`, or white on dark) over "CLEAN" (blue `#068FFF`). Text is outlined to paths, so no font dependency.
+- Logo v2 (2026-12-03, vector recreation of the owner's "HZ house" image): blue gradient roof with chimney over a rounded gradient badge (`#34B1FF`→`#0A47D6`) holding white "HZ"; wordmark "HYZEN" (Segoe UI Black, navy `#001524`, or white on dark) over letter-spaced "CLEAN" (blue `#068FFF`, `#1FA2FF` on dark). Text is outlined to paths, so no font dependency. Favicon is a gradient tile with a white roof above "HZ".
 
 ## Logo files
 - `assets/img/logo.svg` (dark text, light backgrounds) and `assets/img/logo-white.svg` (white text, dark header/footer) are the masters, 228x80. All `<img>` tags use these SVGs. `logo-footer.svg` is a copy of the white version (unused).
