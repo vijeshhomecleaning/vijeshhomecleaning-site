@@ -1,5 +1,6 @@
 {
- "name": "App",
+ "name": "Hyzen Clean",
+ "short_name": "Hyzen Clean",
  "icons": [
   {
    "src": "\/android-icon-36x36.png",
